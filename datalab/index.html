@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Lab · Juliana Niapoh</title>
+  <meta name="description" content="Études de données racontées de bout en bout par Juliana Niapoh, Data Analyst BI : la question, le nettoyage, le modèle, les constats, en tableaux de bord interactifs." />
+  <meta property="og:title" content="Data Lab · Juliana Niapoh" />
+  <meta property="og:description" content="Des études de données interactives : marché de l'emploi Data, trains, budget." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23151a38'/%3E%3Crect x='8' y='15' width='4' height='9' rx='1' fill='%23f4b400'/%3E%3Crect x='14' y='9' width='4' height='15' rx='1' fill='%23f4b400'/%3E%3Crect x='20' y='12' width='4' height='12' rx='1' fill='%23f4b400'/%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/lab.css" />
+</head>
+<body>
+  <a class="skip" href="#projets">Aller aux projets</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="./"><span class="brand__mark">JN</span>Data Lab</a>
+      <nav class="top__links" aria-label="Liens">
+        <a href="#projets">Études</a>
+        <a href="#methode">Méthode</a>
+        <a href="https://github.com/Gnatey/Base_De_Donnees_Freelance" target="_blank" rel="noopener">Code</a>
+        <a class="is-cta" href="https://juliana-niapoh-portfolio.netlify.app/" target="_blank" rel="noopener">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <div class="wrap">
+        <p class="kicker">Juliana Niapoh · Data Analyst BI</p>
+        <h1>Des données,<br />et <em>ce qu'elles racontent</em>.</h1>
+        <p class="lede">Chaque étude part d'une vraie question, suit les données de l'extraction au tableau de bord, et se termine par des constats chiffrés. Tout est interactif : filtrez, survolez, vérifiez.</p>
+        <div class="by">
+          <a class="btn btn--fill" href="marche-emploi/">Lire la première étude
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="https://github.com/Gnatey/Base_De_Donnees_Freelance" target="_blank" rel="noopener">Voir le code</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap projects" id="projets" aria-label="Études">
+      <a class="pcard" data-theme="emploi" href="marche-emploi/">
+        <span class="pcard__state is-live">En ligne</span>
+        <span class="pcard__num">Étude 01 · nov. 2026</span>
+        <div class="pcard__art" aria-hidden="true"><i style="height:92%"></i><i style="height:76%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:44%"></i><i style="height:40%"></i><i style="height:38%"></i></div>
+        <h2>Ce que le marché Data attend vraiment</h2>
+        <p>745 offres d'emploi collectées, 172 analysées en détail : compétences, salaires, séniorité, télétravail et qualité des sources.</p>
+        <div class="pcard__tags"><span>Python</span><span>PostgreSQL</span><span>Modèle en étoile</span><span>Dataviz</span></div>
+      </a>
+
+      <div class="pcard is-soon" data-theme="rail" aria-label="Étude 02, en préparation">
+        <span class="pcard__state">En préparation</span>
+        <span class="pcard__num">Étude 02</span>
+        <svg class="pcard__line" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C30 60 50 90 80 75 S130 40 160 55 S210 95 240 70 S280 40 300 50" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><path d="M0 95 C40 88 70 100 110 92 S180 80 220 90 S270 98 300 94" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+        <h2>Les trains sont-ils à l'heure ?</h2>
+        <p>Données ouvertes de régularité ferroviaire : ponctualité par ligne, saisonnalité, comparaison d'une année sur l'autre.</p>
+        <div class="pcard__tags"><span>Open data</span><span>ETL Python</span><span>PostgreSQL</span><span>Séries temporelles</span></div>
+      </div>
+
+      <div class="pcard is-soon" data-theme="budget" aria-label="Étude 03, en préparation">
+        <span class="pcard__state">En préparation</span>
+        <span class="pcard__num">Étude 03</span>
+        <div class="pcard__art" aria-hidden="true"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:58%"></i></div>
+        <h2>Où part l'argent du mois ?</h2>
+        <p>Suivi de budget personnel modélisé en étoile : dépenses par catégorie et par période, écarts au prévisionnel.</p>
+        <div class="pcard__tags"><span>Modèle en étoile</span><span>Mesures</span><span>Time intelligence</span></div>
+      </div>
+    </section>
+
+    <section class="how" id="methode" aria-labelledby="t-how">
+      <div class="wrap">
+        <p class="kicker">Méthode</p>
+        <h2 id="t-how">Le même fil pour chaque étude, de la question au constat.</h2>
+        <div class="steps">
+          <div class="step"><h3>Une question métier</h3><p>Pas « voici des graphiques », mais une décision à éclairer : où postuler, quelle ligne surveiller, quel poste réduire.</p></div>
+          <div class="step"><h3>Des données réelles</h3><p>Extraites d'une base PostgreSQL ou d'un portail open data, jamais générées pour l'occasion.</p></div>
+          <div class="step"><h3>Un nettoyage documenté</h3><p>Pipeline Python, journal de qualité, modèle en étoile et vues SQL, tout le code est public.</p></div>
+          <div class="step"><h3>Des constats et leurs limites</h3><p>Chaque chiffre est vérifiable dans le tableau de bord, et chaque étude dit ce qu'elle ne mesure pas.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>© 2026 Juliana Niapoh · Data Analyst BI · Business Analyst</span>
+      <span><a href="https://juliana-niapoh-portfolio.netlify.app/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/jniapoh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Gnatey" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

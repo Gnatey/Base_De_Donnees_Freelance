@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ce que le marché Data attend vraiment · Data Lab</title>
+  <meta name="description" content="Étude interactive de 745 offres d'emploi Data et BI en France : compétences demandées, salaires, séniorité, télétravail et qualité des sources. Par Juliana Niapoh." />
+  <meta property="og:title" content="Ce que le marché Data attend vraiment" />
+  <meta property="og:description" content="745 offres reçues, 172 analysées : compétences, salaires, séniorité, télétravail. Étude interactive." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2310164a'/%3E%3Crect x='8' y='15' width='4' height='9' rx='1' fill='%23f4b400'/%3E%3Crect x='14' y='9' width='4' height='15' rx='1' fill='%23f4b400'/%3E%3Crect x='20' y='12' width='4' height='12' rx='1' fill='%23f4b400'/%3E%3C/svg%3E" />
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/lab.css" />
+</head>
+<body data-theme="emploi">
+  <a class="skip" href="#ch1">Aller à l'étude</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="../"><span class="brand__mark">JN</span>Data Lab</a>
+      <nav class="top__links" aria-label="Liens">
+        <a href="../">Toutes les études</a>
+        <a href="https://github.com/Gnatey/Base_De_Donnees_Freelance/tree/main/01-marche-emploi-data" target="_blank" rel="noopener">Code et données</a>
+        <a class="is-cta" href="https://juliana-niapoh-portfolio.netlify.app/" target="_blank" rel="noopener">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="hero__bg" aria-hidden="true" id="heroBars"></div>
+      <div class="wrap">
+        <p class="kicker">Étude 01 · Marché de l'emploi Data en France</p>
+        <h1>Ce que le marché Data attend <mark>vraiment</mark>.</h1>
+        <p class="deck">Pendant deux semaines de recherche d'emploi, j'ai laissé mon outil JobPilot collecter toutes les offres Data et BI qui m'arrivaient, puis j'en ai analysé 172 en détail. Plutôt que de candidater à l'aveugle, j'ai voulu savoir ce que ces offres demandent vraiment.</p>
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><b data-f="nReceived">745</b><span>offres reçues par alertes et recherches</span></div>
+          <div class="stat" role="listitem"><b data-f="nOffers">172</b><span>offres analysées en détail</span></div>
+          <div class="stat" role="listitem"><b data-f="nSkills">65</b><span>compétences différentes repérées</span></div>
+          <div class="stat" role="listitem"><b data-f="nDays">15</b><span>jours de collecte, fin 2026</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Sommaire">
+      <div class="wrap toc__in">
+        <a href="#ch1">1 · Le tri</a><a href="#ch2">2 · Compétences</a><a href="#ch3">3 · Salaires</a><a href="#ch4">4 · Séniorité</a><a href="#ch5">5 · Où et comment</a><a href="#ch6">6 · Les sources</a><a href="#ch7">7 · Ce que j'en fais</a><a href="#methode">Méthode</a>
+      </div>
+    </nav>
+
+    <!-- ================= 1. TRI ================= -->
+    <section class="chap" id="ch1" aria-labelledby="t1">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 1</p>
+        <h2 id="t1">Quatre offres sur cinq ne passent pas le premier tri.</h2>
+        <div class="story read">
+          <p>Avant de parler de compétences, il faut regarder le bruit. Sur les <b data-f="nSorted">520</b> offres déjà triées, <span class="hl" data-f="pctOut">79 %</span> ont été écartées, à la main ou par un filtre automatique qui retire les stages, les alternances et les postes manifestement seniors.</p>
+          <p>La première raison de rejet n'est ni le métier ni le salaire : c'est la <b>séniorité demandée</b>, qui explique <span class="hl" data-f="pctSeniorRej">42 %</span> des rejets manuels.</p>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Ce que deviennent les offres reçues</h3>
+            <p class="sub">Une barre = toutes les offres reçues pendant la collecte</p>
+            <div class="chart" id="cTriage"></div>
+            <p class="reading is-static" id="rTriage"></p>
+          </div>
+          <div class="panel">
+            <h3>Pourquoi je rejette une offre</h3>
+            <p class="sub">Rejets manuels, en % (raison principale)</p>
+            <div class="chart" id="cRejects"></div>
+            <details class="data"><summary>Voir les données</summary><div id="tRejects"></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FILTRES ================= -->
+    <div class="filters" id="filters" role="region" aria-label="Filtres de l'étude">
+      <div class="wrap filters__in">
+        <span class="filters__label">Explorer</span>
+        <label class="skip" for="fFam">Famille de poste</label>
+        <select id="fFam"><option value="">Toutes les familles de poste</option></select>
+        <label class="skip" for="fReg">Région</label>
+        <select id="fReg"><option value="">Toutes les régions</option></select>
+        <label class="skip" for="fCtr">Contrat</label>
+        <select id="fCtr"><option value="">Tous les contrats</option></select>
+        <button type="button" id="fReset">Réinitialiser</button>
+        <span class="count" aria-live="polite"><b id="fCount">172</b> offres</span>
+      </div>
+    </div>
+
+    <!-- ================= 2. COMPÉTENCES ================= -->
+    <section class="chap" id="ch2" aria-labelledby="t2">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 2</p>
+        <h2 id="t2">SQL d'abord. Et les compétences « métier » pèsent autant que la technique.</h2>
+        <div class="story read">
+          <p><b>SQL</b> apparaît dans <span class="hl" data-f="pSQL">36 %</span> des offres, loin devant Python (<span data-f="pPython">20 %</span>) et Power BI (<span data-f="pPowerBI">21 %</span>). Mais regardez juste derrière : l'anglais, Agile / Scrum et la gestion de projet. Un poste Data se décroche autant sur la méthode que sur l'outil.</p>
+          <p>Et une surprise : l'<b>IA</b> (IA générative, LLM) est déjà citée dans <span class="hl" data-f="pIA">23 %</span> des offres, y compris pour des postes de Business Analyst.</p>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Les 15 compétences les plus demandées</h3>
+            <p class="sub">% des offres qui citent la compétence · foncé = indispensable, clair = souhaitée</p>
+            <div class="chart" id="cSkills"></div>
+            <p class="reading" id="rSkills"></p>
+            <details class="data"><summary>Voir les données</summary><div id="tSkills"></div></details>
+          </div>
+          <div class="panel">
+            <h3>Par grande famille de compétences</h3>
+            <p class="sub">% des offres citant au moins une compétence de la famille</p>
+            <div class="chart" id="cFamilies"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SALAIRES ================= -->
+    <section class="chap" id="ch3" aria-labelledby="t3">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 3</p>
+        <h2 id="t3">Une offre sur six affiche un salaire.</h2>
+        <div class="story read">
+          <p>Seules <span class="hl" data-f="pSal">17 %</span> des offres donnent une rémunération. Quand elle est affichée, la médiane tourne autour de <b data-f="medSal">42,5 k€</b> brut par an.</p>
+          <p>Chaque point ci-dessous est une offre réelle, avec sa fourchette. Les familles techniques (Data Engineer, Data Analyst, Data Scientist) se placent au-dessus de 45 k€, mais <b>prudence</b> : certaines familles ne comptent qu'une à trois offres avec salaire. C'est justement le constat de ce chapitre : on manque de transparence pour comparer.</p>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Salaire par famille de poste</h3>
+            <p class="sub">Brut annuel · point = milieu de fourchette, trait = fourchette, barre = médiane</p>
+            <div class="chart" id="cSalary"></div>
+            <p class="reading" id="rSalary"></p>
+          </div>
+          <div class="panel">
+            <h3>Qui affiche son salaire ?</h3>
+            <p class="sub">% des offres de la famille avec un salaire</p>
+            <div class="chart" id="cTransp"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SÉNIORITÉ ================= -->
+    <section class="chap" id="ch4" aria-labelledby="t4">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 4</p>
+        <h2 id="t4">Le poste junior existe, mais c'est l'exception.</h2>
+        <div class="story read">
+          <p>Parmi les offres qui précisent l'expérience attendue, <span class="hl" data-f="pJunior">33 %</span> seulement sont ouvertes à un profil de 0 à 2 ans. La majorité demande <b>3 à 5 ans</b>, et le pic se situe à 3 ans.</p>
+          <p>C'est cohérent avec le chapitre 1 : la séniorité est le premier filtre, avant même le métier.</p>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Séniorité demandée par famille de poste</h3>
+            <p class="sub">Répartition des offres de chaque famille</p>
+            <div class="chart" id="cSeniority"></div>
+          </div>
+          <div class="panel">
+            <h3>Années d'expérience minimum</h3>
+            <p class="sub">Nombre d'offres, quand l'annonce donne un chiffre</p>
+            <div class="chart" id="cYears"></div>
+            <p class="reading" id="rYears"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. GÉO ================= -->
+    <section class="chap" id="ch5" aria-labelledby="t5">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 5</p>
+        <h2 id="t5">Deux offres sur trois en Île-de-France, et presque toujours en hybride.</h2>
+        <div class="story read">
+          <p>L'Île-de-France concentre <span class="hl" data-f="pIDF">63 %</span> des offres, Paris et les Hauts-de-Seine en tête. Lyon et la région Auvergne-Rhône-Alpes suivent, très loin derrière.</p>
+          <p>Côté télétravail, une offre sur deux ne dit rien. Quand elle le précise, c'est de l'<b>hybride</b> dans <span class="hl" data-f="pHybrid">70 %</span> des cas ; le 100 % télétravail reste rare (<span data-f="pFull">8 %</span>).</p>
+        </div>
+        <div class="grid2 grid2--even">
+          <div class="panel">
+            <h3>Offres par région</h3>
+            <p class="sub">Nombre d'offres</p>
+            <div class="chart" id="cRegion"></div>
+          </div>
+          <div class="panel">
+            <h3>Politique de télétravail affichée</h3>
+            <p class="sub">% des offres</p>
+            <div class="chart" id="cRemote"></div>
+            <p class="reading" id="rRemote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. SOURCES ================= -->
+    <section class="chap" id="ch6" aria-labelledby="t6">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 6</p>
+        <h2 id="t6">Toutes les sources ne se valent pas.</h2>
+        <div class="story read">
+          <p>Les agrégateurs envoient beaucoup d'offres, mais peu qui correspondent. Sur LinkedIn, <span class="hl" data-f="rLinkedIn">31 %</span> des offres reçues passent mon tri ; sur Adzuna, <span data-f="rAdzuna">8 %</span> ; sur Jooble, <span data-f="rJooble">5 %</span>.</p>
+          <p>Autrement dit : moins de volume, mais un temps de tri divisé par trois ou quatre.</p>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Taux de rétention par source</h3>
+            <p class="sub">% des offres reçues que je garde après tri · le libellé donne le volume</p>
+            <div class="chart" id="cSources"></div>
+            <details class="data"><summary>Voir les données</summary><div id="tSources"></div></details>
+          </div>
+          <div class="panel">
+            <h3>Volume reçu par source</h3>
+            <p class="sub">Nombre d'offres reçues · foncé = gardées</p>
+            <div class="chart" id="cVolume"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CE QUE J'EN FAIS ================= -->
+    <section class="chap" id="ch7" aria-labelledby="t7">
+      <div class="wrap">
+        <p class="chap__num">Chapitre 7</p>
+        <h2 id="t7">Ce que je change dans ma recherche.</h2>
+        <div class="story read"><p>Une étude n'a d'intérêt que si elle change une décision. Voici les trois miennes.</p></div>
+        <div class="takeaways">
+          <div class="take"><b>01</b><h3>SQL et méthode en tête de CV</h3><p>SQL, Power BI, puis Agile et recueil des besoins : c'est l'ordre dans lequel le marché les cite, c'est l'ordre dans lequel je les présente.</p></div>
+          <div class="take"><b>02</b><h3>Moins d'agrégateurs, plus de LinkedIn</h3><p>Je concentre mes alertes sur les sources qui envoient des offres pertinentes et je coupe celles qui me font trier pour rien.</p></div>
+          <div class="take"><b>03</b><h3>L'IA comme prérequis</h3><p>Une offre sur quatre la mentionne : je mets en avant mes projets d'IA (détection de deepfakes, analyse d'offres par IA dans JobPilot) plutôt que de les garder en annexe.</p></div>
+        </div>
+        <p class="quote">« Ne pas savoir ce que le marché demande, c'est candidater à l'aveugle. Ces données m'ont pris deux semaines à collecter et m'en font gagner bien plus. »</p>
+      </div>
+    </section>
+
+    <!-- ================= MÉTHODE ================= -->
+    <section class="chap" id="methode" aria-labelledby="t8">
+      <div class="wrap">
+        <p class="chap__num">Méthode et limites</p>
+        <h2 id="t8">Comment ces chiffres ont été produits.</h2>
+        <div class="pipe">
+          <div><p class="mono">01 · Collecte</p><h3>JobPilot + Supabase</h3><p>Alertes e-mail et recherches (LinkedIn, Indeed, HelloWork, Adzuna…) stockées dans PostgreSQL ; chaque offre est structurée par un LLM.</p></div>
+          <div><p class="mono">02 · Nettoyage</p><h3>Pipeline Python</h3><p>Salaires ramenés en € brut annuel, lieux en départements et régions, séniorité en 3 classes, compétences détectées par expressions régulières. <code>src/clean.py</code></p></div>
+          <div><p class="mono">03 · Modèle</p><h3>Modèle en étoile</h3><p>3 tables de faits, 2 dimensions, 1 table de pont offre ↔ compétence, et 9 vues SQL, une par question. <code>sql/</code></p></div>
+          <div><p class="mono">04 · Restitution</p><h3>Cette page</h3><p>Données exportées en JSON, graphiques recalculés dans le navigateur à chaque filtre. Aussi en Power BI (mesures DAX).</p></div>
+        </div>
+        <ul class="limits">
+          <li><b>L'échantillon suit ma recherche</b> : postes Data, BI et Business Analyst, surtout en Île-de-France, niveau junior à confirmé. Ce n'est pas tout le marché français.</li>
+          <li><b>Deux semaines de collecte</b> donnent une photographie, pas une tendance.</li>
+          <li><b>Les champs sont extraits par un LLM</b> : le pipeline corrige une partie des erreurs (séniorité devinée, salaire absent), pas toutes.</li>
+          <li><b>Le salaire n'est affiché que dans 17 % des offres</b> : les médianes sont indicatives, surtout par famille.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn--fill" href="https://github.com/Gnatey/Base_De_Donnees_Freelance/tree/main/01-marche-emploi-data" target="_blank" rel="noopener">Code, SQL et données nettoyées</a>
+          <a class="btn" href="https://jobpilot-ashy.vercel.app/" target="_blank" rel="noopener">JobPilot, l'outil de collecte</a>
+          <a class="btn" href="../">Les autres études</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>© 2026 Juliana Niapoh · Data Analyst BI · Business Analyst</span>
+      <span><a href="https://juliana-niapoh-portfolio.netlify.app/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/in/jniapoh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Gnatey" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/vendor/d3.min.js"></script>
+  <script src="../assets/vendor/plot.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

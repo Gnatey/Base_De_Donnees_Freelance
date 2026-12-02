@@ -8,6 +8,8 @@ Un dépôt, un dossier par projet. Chaque dossier contient son README, ses donn�
 | 02 | [Régularité des trains SNCF](02-sncf-regularite/) | Pipeline open data SNCF → PostgreSQL → Power BI : ponctualité par ligne, saisonnalité, comparaisons N-1 | Python · PostgreSQL · Power BI | 🔜 en cours |
 | 03 | [Tracker de budget Power BI](03-power-bi-budget/) | Suivi de budget personnel : modèle en étoile, mesures DAX, time intelligence | Power BI · Excel | 🔜 à publier |
 
+**Version interactive et racontée : le [Data Lab](datalab/)** (site statique déployé sur Vercel).
+
 Chaque projet suit le même fil : **question métier → données brutes → nettoyage documenté → modèle en étoile → dashboard → constats chiffrés et limites.**
 
 ---
